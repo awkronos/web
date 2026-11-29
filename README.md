@@ -99,13 +99,18 @@ versions-of-record. Until such artifacts land, treat Solid-server
 compatibility and every `interop.html` support level as **design intent**, not
 verified behaviour. The document-level CI gate in this repo
 (`npm run validate` → `html-validate` + `stylelint` + `scripts/check-version.mjs`
-+ `scripts/check-links.mjs` + `scripts/check-vocab.mjs`) checks the *markup and
-internal consistency of the specification pages*, not protocol conformance: the
-version gate proves every restated version string agrees and that each published
-`owl:versionIRI` resolves to pinned bytes, the link gate proves no `href`, `src`
-or `url()` points at a missing file, and the vocabulary gate extracts every term
-and every `rdfs:subClassOf` / `rdfs:domain` / `rdfs:range` from `vocab.ttl` and
-proves `vocab.html`'s tables restate them exactly. A green deploy run is evidence
++ `scripts/check-links.mjs` + `scripts/check-vocab.mjs` + `scripts/check-examples.mjs`)
+checks the *markup and internal consistency of the specification pages*, not
+protocol conformance: the version gate proves every restated version string
+agrees and that each published `owl:versionIRI` resolves to pinned bytes, the
+link gate proves no `href`, `src` or `url()` points at a missing file, the
+vocabulary gate extracts every term and every `rdfs:subClassOf` / `rdfs:domain`
+/ `rdfs:range` from `vocab.ttl` and proves `vocab.html`'s tables restate them
+exactly, and the worked-examples gate extracts the Turtle example blocks from
+the four example-carrying pages (`spec`, `interop`, `migration`, `paper`) and
+proves each one binds the same vocabulary — declared terms used in their
+declared positions, objects conforming to the declared ranges, the `agent:`
+prefix IRI canonical. A green deploy run is evidence
 that the documents are well-formed HTML/CSS and agree with each other, and
 nothing more — no gate here has ever contacted a Solid server.
 
@@ -174,7 +179,7 @@ install.
 
 ```bash
 npm ci
-npm run validate        # html-validate + stylelint + check-version + check-links + check-vocab (each --self-test falls through to the live repo)
+npm run validate        # html-validate + stylelint + check-version + check-links + check-vocab + check-examples (each --self-test falls through to the live repo)
 ```
 
 To use the vocabulary, dereference or copy `vocab.ttl` and declare the
